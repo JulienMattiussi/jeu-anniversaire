@@ -27,6 +27,14 @@ const GAMES: GameConfig[] = [
 const LEFT = [3, 2, 0]
 const RIGHT = [1, 4]
 
+const TILTS = [
+  { rot: -2.6, dx: -5, dy: 4 },
+  { rot: 2.1, dx: 4, dy: -6 },
+  { rot: -1.4, dx: 6, dy: 7 },
+  { rot: 2.7, dx: -4, dy: -3 },
+  { rot: -2.2, dx: 5, dy: 6 },
+]
+
 const ACCENTS = GAMES.map((g) => g.accent)
 
 function freshCombination() {
@@ -57,6 +65,7 @@ export default function App() {
   function renderGame(i: number) {
     const game = GAMES[i]!
     const Game = game.Component
+    const t = TILTS[i]!
     return (
       <Encart
         key={i}
@@ -64,6 +73,7 @@ export default function App() {
         accent={game.accent}
         letter={SECRET[i]!}
         solved={solvedGames[i]!}
+        tilt={`rotate(${t.rot}deg) translate(${t.dx}px, ${t.dy}px)`}
       >
         <Game key={`${i}-${round}`} solved={solvedGames[i]!} onSolve={() => solveGame(i)} />
       </Encart>

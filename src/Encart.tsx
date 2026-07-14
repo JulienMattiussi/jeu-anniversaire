@@ -6,12 +6,13 @@ interface EncartProps {
   accent: string
   letter: string
   solved: boolean
+  tilt?: string
   children: ReactNode
 }
 
-export default function Encart({ title, accent, letter, solved, children }: EncartProps) {
+export default function Encart({ title, accent, letter, solved, tilt, children }: EncartProps) {
   return (
-    <section className="jm-encart w-full p-4">
+    <section className="jm-encart w-full p-4" style={tilt ? { transform: tilt } : undefined}>
       <div className="jm-parchment-bg" aria-hidden="true" />
       <div className="relative z-10 flex flex-col gap-3">
         <header className="flex items-center justify-between">
