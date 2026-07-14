@@ -23,8 +23,8 @@ export default function Comptage({ solved, onSolve }: GameProps) {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <p className="text-center text-base italic leading-snug text-amber-950">{TEXT}</p>
-      <p className="text-center text-lg italic font-semibold text-amber-950">
+      <p className="text-center text-xl italic leading-snug text-amber-950">{TEXT}</p>
+      <p className="text-center text-xl italic font-semibold text-amber-950">
         J'apparais précisément {COUNT} fois dans ces aphorismes
       </p>
       <div className="flex items-center justify-center gap-2">

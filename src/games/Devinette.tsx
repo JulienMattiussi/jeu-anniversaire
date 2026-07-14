@@ -20,7 +20,7 @@ export default function Devinette({ solved, onSolve }: GameProps) {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <ul className="space-y-0.5 text-center text-xl italic text-amber-950">
+      <ul className="space-y-0.5 text-center text-2xl italic text-amber-950">
         {CLUES.map((clue, i) => (
           <li key={i}>{clue}</li>
         ))}

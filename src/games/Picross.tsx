@@ -32,7 +32,7 @@ export default function Picross({ solved, onSolve }: GameProps) {
           <Row key={r} clue={ROW_CLUES[r]!} row={row} r={r} solved={solved} onToggle={toggle} />
         ))}
       </div>
-      <p className="text-lg italic text-amber-950">Noircis les cases selon les indices.</p>
+      <p className="text-xl italic text-amber-950">Noircis les cases selon les indices.</p>
     </div>
   )
 }

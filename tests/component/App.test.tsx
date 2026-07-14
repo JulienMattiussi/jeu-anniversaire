@@ -25,10 +25,10 @@ describe('App', () => {
       }
     }
 
-    expect(screen.getByRole('heading', { name: 'Merci !' })).toBeInTheDocument()
+    expect(screen.getByText('Merci à vous.')).toBeInTheDocument()
     const replay = screen.getByRole('button', { name: 'Rejouer' })
     expect(replay).toBeInTheDocument()
     await user.click(replay)
-    expect(within(document.body).queryByText('Merci !')).not.toBeInTheDocument()
+    expect(within(document.body).queryByText('Merci à vous.')).not.toBeInTheDocument()
   })
 })

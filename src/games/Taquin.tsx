@@ -109,7 +109,7 @@ export default function Taquin({ solved: isSolved, onSolve }: GameProps) {
           )
         })}
       </div>
-      <p className="text-lg italic text-amber-950">Remets les tuiles dans l'ordre.</p>
+      <p className="text-xl italic text-amber-950">Remets les tuiles dans l'ordre.</p>
     </div>
   )
 }

@@ -53,7 +53,7 @@ export default function Morse({ solved, onSolve }: GameProps) {
           Ok
         </button>
       </div>
-      <p className="text-lg italic text-amber-950">Decode le mot, puis saisis sa 2e lettre.</p>
+      <p className="text-xl italic text-amber-950">Decode le mot, puis saisis sa 2e lettre.</p>
     </div>
   )
 }
