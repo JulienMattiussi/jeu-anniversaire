@@ -1,11 +1,20 @@
-# jeu-merci
+# jeu-anniversaire
 
-Jeu **100% front-end**. Un **cryptex a 6 molettes** trone au centre de l'ecran.
-Autour de lui, **6 mini-jeux** en encarts. Chaque mini-jeu resolu **revele la
-bonne lettre** de la molette qui lui est associee. Quand les 6 molettes affichent
-la bonne combinaison, une **sequence de fin** se declenche (le mot secret par
-defaut est `CADEAU`). Interface en **francais**. Partage la stack et les
-conventions de `hidden-word` / `mix-my-names`.
+Jeu **100% front-end**, offert pour **remercier les personnes qui ont fait un
+cadeau d'anniversaire**. Un **cryptex vertical** trone au centre ; autour de lui,
+**cinq parchemins** poses sur une table de bois, chacun scelle d'un cachet de
+cire. Chaque parchemin cache un mini-jeu ; le resoudre **revele une lettre**. En
+composant la bonne combinaison sur les molettes, le joueur ouvre le cryptex et
+declenche la sequence de fin.
+
+> **Le mot secret est `MERCI`.** Le nom public du projet est volontairement
+> `jeu-anniversaire` (et non `jeu-merci`) pour ne pas trahir le mot dans l'onglet
+> du navigateur ni dans l'apercu de lien (Open Graph). **Ne jamais exposer
+> « merci » dans les meta publiques, le titre, l'OG ou la description.** Le dossier
+> local peut s'appeler `jeu-merci` ; tout ce qui est public dit `jeu-anniversaire`.
+
+Interface en **francais**. Stack et conventions partagees avec `hidden-word` /
+`mix-my-names`.
 
 ---
 
@@ -28,47 +37,85 @@ conventions de `hidden-word` / `mix-my-names`.
 ```
 src/
 ├── lib/                      # Logique pure, zero React (entierement testee)
-│   └── secret.ts             # ALPHABET, SECRET, cycleLetter, isSolved
-├── games/                    # Les 6 mini-jeux (un fichier par jeu)
-│   ├── types.ts              # GameProps commun
-│   ├── Reflexe.tsx           # Molette 1 : timing de reaction
-│   ├── Memoire.tsx           # Molette 2 : sequence facon Simon
-│   ├── Devinette.tsx         # Molette 3 : plus haut / plus bas
-│   ├── Equilibre.tsx         # Molette 4 : curseur chaud / froid
-│   ├── Chifoumi.tsx          # Molette 5 : pierre-feuille-ciseaux
-│   └── Cible.tsx             # Molette 6 : cliquer la cible
-├── Wheel.tsx                 # Une molette du cryptex
-├── Cryptex.tsx               # Les 6 molettes + verrou
-├── Encart.tsx                # Cadre d'un mini-jeu (titre, indice de lettre)
-├── Ending.tsx                # Sequence de fin (confettis + message)
+│   ├── secret.ts             # ALPHABET, SECRET (M E R C I), cycleLetter, isSolved
+│   ├── morse.ts              # MORSE, normalizeLetter, toMorse
+│   └── picross.ts            # PICROSS_SOLUTION (la lettre E), clues, gridsEqual...
+├── games/                    # Les 5 mini-jeux (un fichier par jeu) + GameProps
+│   ├── types.ts              # GameProps { solved, onSolve }
+│   ├── Morse.tsx             # revele M : decoder le morse d'AMITIE, 2e lettre
+│   ├── Picross.tsx           # revele E : nonogramme dessinant un E
+│   ├── Devinette.tsx         # revele R : enigme homophone (aire / ere / erre)
+│   ├── Taquin.tsx            # revele C : taquin 3x3, image = C gothique + angelots
+│   └── Comptage.tsx          # revele I : lettre apparaissant 13 fois dans un texte
+├── Emblem.tsx                # Embleme epee + bouclier (cachets, cryptex, favicon)
+├── Wheel.tsx                 # Une molette du cryptex (bande horizontale)
+├── Cryptex.tsx               # Barillet vertical + rails + compartiment
+├── Encart.tsx                # Cadre parchemin d'un jeu (cachet, coche, tilt)
+├── Ending.tsx                # Sequence de fin (voile, parchemin deplie, cotillons)
 ├── App.tsx                   # Composition, etat global, cablage jeux <-> molettes
 ├── main.tsx                  # Point d'entree
-├── index.css                 # Import Tailwind + animations
-└── vite-env.d.ts             # Types Vite
+├── index.css                 # Tailwind + polices + textures + animations
+└── vite-env.d.ts
 public/
-└── favicon.svg               # Favicon
+├── favicon.svg               # Embleme epee + bouclier
+├── wood.svg                  # Texture bois procedurale (feTurbulence)
+├── parchment.svg             # Texture parchemin procedurale
+├── og.html                   # Source de la carte Open Graph (a rendre en PNG)
+├── og-image.png              # Carte OG 1200x630 (sans spoiler)
+└── fonts/                    # CloisterBlack.ttf, Deuxieme_Rang(.otf/_Italic), LearningCurve.ttf
 tests/
-├── setup.ts                  # Setup Testing Library (jest-dom)
-├── unit/                     # Vitest - logique pure (secret)
-└── component/                # Vitest + Testing Library (jeux, App)
+├── setup.ts
+├── unit/                     # secret, morse, picross
+└── component/                # App (affichage + parcours gagnant)
 ```
 
 ---
 
 ## Le concept, en detail
 
-- **Mot secret** (`src/lib/secret.ts`) : `SECRET` est un tableau de 6 lettres.
-  `isSolved` compare la combinaison courante au secret ; `cycleLetter` fait
-  tourner une molette d'un cran (A-Z, cyclique).
-- **Molettes** (`src/Wheel.tsx`, `src/Cryptex.tsx`) : chaque molette affiche une
-  lettre et deux boutons (haut / bas). Les 6 molettes forment le cryptex.
-- **Mini-jeux** (`src/games/`) : chacun recoit `GameProps` (`onSolve`, `solved`).
-  Quand il est gagne, il appelle `onSolve()` une seule fois. L'encart associe
-  affiche alors la lettre attendue comme **indice**.
-- **Cablage** (`src/App.tsx`) : chaque mini-jeu est associe a une molette. Gagner
-  le jeu i revele la lettre `SECRET[i]`. Le joueur compose ensuite la combinaison
-  a la main. Resoudre un jeu n'ecrit pas la lettre a la place du joueur.
-- **Fin** (`src/Ending.tsx`) : declenchee des que `isSolved` devient vrai.
+- **Mot secret** (`src/lib/secret.ts`) : `SECRET = ['M','E','R','C','I']`,
+  5 molettes. `isSolved` compare la combinaison au secret ; `cycleLetter` fait
+  tourner une molette d'un cran (A-Z cyclique).
+- **Molettes** (`src/Wheel.tsx`, `src/Cryptex.tsx`) : le cryptex est **vertical**
+  (axe vertical). Chaque anneau est une **bande horizontale** ; les lettres
+  defilent lateralement (voisines a gauche / droite), la courbure du cylindre est
+  horizontale. Capuchons en haut / bas, rails a gauche / droite portant les points
+  de couleur (un par jeu), et un **compartiment** en bas dont le couvercle s'ouvre
+  a la resolution. Lettres en police **Cloister Black**.
+- **Mini-jeux** (`src/games/`) : chacun recoit `GameProps` (`onSolve`, `solved`)
+  et appelle `onSolve()` une fois gagne. Les jeux a saisie valident une lettre
+  via `normalizeLetter`. Mapping index -> lettre revelee = `SECRET[i]` :
+  Morse=M, Picross=E, Devinette=R, Taquin=C, Comptage=I.
+- **Encart** (`src/Encart.tsx`) : parchemin (fond texture + bords irreguliers via
+  filtre SVG `#jm-rough`), cachet de cire numerote remplace par l'**embleme**
+  (`Emblem`), titre en Cloister, texte d'indice en **Deuxieme Rang** italique.
+  A la resolution : un **cachet de cire avec la lettre** est **tamponne** (anim
+  d'impact) et une **grosse coche verte tracee main** recouvre le parchemin. Le
+  contour du parchemin ne change pas. Chaque encart a une legere rotation / un
+  decalage fixes (aspect « pose a la va-vite »).
+- **Placement** (`src/App.tsx`) : deux colonnes flex centrees verticalement de
+  part et d'autre du cryptex (`LEFT`, `RIGHT` referencent les index de jeux). En
+  mobile, le cryptex passe en premier (`order-first`).
+- **Fin** (`src/Ending.tsx`) : des que `isSolved` est vrai, un voile s'assombrit
+  sur le codex ouvert, un parchemin **se deplie** (`jm-unroll`) avec le message
+  « Merci a vous. » (Cloister) et « Je vous adore trop. » (Deuxieme Rang), pendant
+  que les **cotillons** tombent. Bouton Rejouer.
+
+---
+
+## Assets & polices
+
+- **Polices embarquees** (`public/fonts/`, chargees via `@font-face` dans
+  `index.css`) : **Cloister Black** (titres, lettres du cryptex, boutons Ok),
+  **Deuxieme Rang** (textes d'indice, italique dispo). `LearningCurve.ttf` reste
+  present (essai precedent, non utilise par defaut).
+- **Textures** bois et parchemin generees en SVG procedural (`feTurbulence`),
+  servies depuis `public/`. Aucune dependance reseau : 100% local.
+- **Embleme** epee + bouclier : composant `Emblem` (React) partage par les
+  cachets et le cryptex, et duplique en statique dans `favicon.svg` / `og.html`.
+- **Carte OG** : `public/og.html` est la source ; on la rend en PNG 1200x630
+  (`public/og-image.png`) via Chrome headless. Elle ne montre **pas** les lettres
+  (cachets a l'embleme) pour ne rien divulguer.
 
 ---
 
@@ -82,6 +129,8 @@ tests/
   `tailwind.config.js`.
 - **TypeScript strict** : `noUnusedLocals`, `noUnusedParameters`,
   `noUncheckedIndexedAccess` actives. Ne pas les desactiver.
+- `Math.random` uniquement dans des fonctions **au niveau module** (regle de
+  purete react-hooks : pas d'appel impur dans le corps d'un composant).
 
 ---
 
@@ -97,17 +146,15 @@ tests/
 - **Pas de code mort** : tout export doit etre utilise ou teste. `make knip`
   doit rester vert.
 - **Pas de commentaires de decoration** : expliquer le pourquoi / le non-evident
-  uniquement ; ne jamais paraphraser le code. (Un hook signale tout commentaire
-  ajoute dans `src/`.)
+  uniquement. (Un hook signale tout commentaire ajoute dans `src/`.)
 
 ### Tests
 - **Logique pure entierement testee** (`src/lib/`).
 - **Tests de composants** sur les interactions cles via Testing Library.
 
 ### Accessibilite
-- Tout cliquable est un bouton/lien avec libelle accessible ; champs avec label
-  ou `aria-label` ; focus clavier visible ; ne jamais coder l'information par la
-  seule couleur.
+- Tout cliquable est un bouton / lien avec libelle accessible ; champs avec label
+  ou `aria-label` ; ne jamais coder l'information par la seule couleur.
 
 ### Qualite (avant de considerer une tache terminee)
 - `make check` doit passer (build + lint + typecheck + knip + tests).
@@ -121,6 +168,7 @@ tests/
 | `make install` | Installe les dependances |
 | `make start` | Serveur de dev (http://localhost:2026) |
 | `make build` | Build de production |
+| `make preview` | Previsualise le build |
 | `make lint` | ESLint |
 | `make knip` | Detecte fichiers / exports / dependances inutilises |
 | `make format` | Formate avec Prettier |
@@ -128,6 +176,16 @@ tests/
 | `make test` | Tests unitaires et composants |
 | `make fix` | Format + lint |
 | `make check` | build + lint + typecheck + knip + tests |
+
+### Regenerer la carte OG
+
+```bash
+make start
+# dans un autre terminal :
+google-chrome --headless --hide-scrollbars --force-device-scale-factor=2 \
+  --window-size=1200,630 --screenshot=/tmp/og2x.png http://localhost:2026/og.html
+convert /tmp/og2x.png -resize 1200x630 public/og-image.png
+```
 
 ---
 

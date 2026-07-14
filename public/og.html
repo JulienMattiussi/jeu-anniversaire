@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Cloister Black';
+        src: url('/fonts/CloisterBlack.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Deuxieme Rang';
+        src: url('/fonts/Deuxieme_Rang.otf') format('opentype');
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #4c3d2d;
+        background-image:
+          radial-gradient(150% 120% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 45%),
+          radial-gradient(120% 120% at 50% 55%, transparent 40%, rgba(10, 6, 2, 0.72)),
+          url('/wood.svg');
+        background-size: cover;
+        background-position: center;
+      }
+      .parchment {
+        position: relative;
+        width: 1000px;
+        height: 470px;
+        border-radius: 14px;
+        border: 2px solid #b39a63;
+        color: #33260f;
+        background-color: #e6d6a8;
+        background-image:
+          url('/parchment.svg'),
+          radial-gradient(120% 120% at 18% 14%, rgba(120, 90, 40, 0.16), transparent 55%),
+          radial-gradient(120% 120% at 86% 88%, rgba(120, 90, 40, 0.18), transparent 55%),
+          linear-gradient(180deg, #efe1b9, #dcc593);
+        background-size:
+          320px 320px,
+          cover,
+          cover,
+          cover;
+        box-shadow:
+          inset 0 0 60px rgba(120, 90, 40, 0.4),
+          inset 0 0 6px rgba(80, 55, 20, 0.5),
+          0 24px 50px rgba(0, 0, 0, 0.55);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+      .title {
+        font-family: 'Cloister Black', serif;
+        font-size: 88px;
+        line-height: 0.9;
+        color: #241a09;
+        text-shadow: 0 2px 0 rgba(255, 255, 255, 0.25);
+      }
+      .seals {
+        display: flex;
+        gap: 26px;
+      }
+      .seal {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 47% 53% 48% 52% / 53% 46% 54% 47%;
+        background:
+          radial-gradient(circle at 38% 30%, rgba(255, 255, 255, 0.42), transparent 42%),
+          radial-gradient(
+            circle at 55% 55%,
+            color-mix(in srgb, var(--s) 62%, #000) 0%,
+            color-mix(in srgb, var(--s) 74%, #000) 40%,
+            var(--s) 58%,
+            color-mix(in srgb, var(--s) 90%, #fff) 70%,
+            var(--s) 82%,
+            color-mix(in srgb, var(--s) 50%, #000) 100%
+          );
+        box-shadow:
+          inset 0 3px 3px rgba(255, 255, 255, 0.5),
+          inset 0 -4px 6px rgba(0, 0, 0, 0.55),
+          0 6px 10px rgba(0, 0, 0, 0.45);
+      }
+      .seal svg {
+        width: 52px;
+        height: 52px;
+        color: color-mix(in srgb, var(--s) 82%, #fff);
+        filter: drop-shadow(0 1px 0.5px color-mix(in srgb, var(--s) 42%, #000));
+      }
+      .tag {
+        font-family: 'Deuxieme Rang', cursive;
+        font-style: italic;
+        font-size: 40px;
+        color: #4a3717;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="parchment">
+      <div class="title">jeu-anniversaire</div>
+      <div class="seals">
+        <div class="seal" style="--s: #38bdf8"></div>
+        <div class="seal" style="--s: #f59e0b"></div>
+        <div class="seal" style="--s: #f43f5e"></div>
+        <div class="seal" style="--s: #a855f7"></div>
+        <div class="seal" style="--s: #84cc16"></div>
+      </div>
+      <div class="tag">Cinq enigmes a resoudre pour ouvrir le cryptex.</div>
+    </div>
+    <script>
+      const CREST =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 L18 6.4 L18 12 C18 16.2 15.4 18.8 12 20 C8.6 18.8 6 16.2 6 12 L6 6.4 Z"/><line x1="4.3" y1="4.3" x2="18.8" y2="18.3"/><line x1="4.9" y1="7.7" x2="7.7" y2="4.9"/><circle cx="3.5" cy="3.5" r="0.95" fill="currentColor" stroke="none"/></svg>'
+      document.querySelectorAll('.seal').forEach((s) => (s.innerHTML = CREST))
+    </script>
+  </body>
+</html>

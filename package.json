@@ -1,11 +1,11 @@
 {
-  "name": "jeu-merci",
+  "name": "jeu-anniversaire",
   "private": true,
   "version": "0.1.0",
   "author": "YavaDeus",
   "license": "MIT",
   "type": "module",
-  "description": "Jeu 100% front-end.",
+  "description": "Jeu-enigme d'anniversaire, 100% front-end.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
