@@ -5,11 +5,10 @@ import App from '@/App'
 import { SECRET } from '@/lib/secret'
 
 describe('App', () => {
-  it('shows the cryptex and six mini-game panels', () => {
+  it('shows the cryptex and five mini-game panels', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: 'jeu-merci' })).toBeInTheDocument()
-    expect(screen.getByText('Cryptex')).toBeInTheDocument()
-    for (const title of ['Reflexe', 'Memoire', 'Devinette', 'Equilibre', 'Chifoumi', 'Cible']) {
+    expect(screen.getByLabelText('Lettre molette 1')).toBeInTheDocument()
+    for (const title of ['Morse', 'Picross', 'Devinette', 'Taquin', 'Comptage']) {
       expect(screen.getByRole('heading', { name: new RegExp(title) })).toBeInTheDocument()
     }
   })
@@ -20,10 +19,9 @@ describe('App', () => {
 
     for (let i = 0; i < SECRET.length; i++) {
       const target = SECRET[i]!
-      const up = screen.getByRole('button', { name: `Molette ${i + 1} vers le bas` })
-      const display = screen.getByLabelText(`Lettre molette ${i + 1}`)
-      while (display.textContent !== target) {
-        await user.click(up)
+      const down = screen.getByRole('button', { name: `Molette ${i + 1} vers le bas` })
+      while (screen.getByLabelText(`Lettre molette ${i + 1}`).textContent !== target) {
+        await user.click(down)
       }
     }
 

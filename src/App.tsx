@@ -2,45 +2,30 @@ import { useState } from 'react'
 import Cryptex from '@/Cryptex'
 import Encart from '@/Encart'
 import Ending from '@/Ending'
-import Reflexe from '@/games/Reflexe'
-import Memoire from '@/games/Memoire'
+import Morse from '@/games/Morse'
+import Picross from '@/games/Picross'
 import Devinette from '@/games/Devinette'
-import Equilibre from '@/games/Equilibre'
-import Chifoumi from '@/games/Chifoumi'
-import Cible from '@/games/Cible'
+import Taquin from '@/games/Taquin'
+import Comptage from '@/games/Comptage'
 import type { GameProps } from '@/games/types'
 import { SECRET, WHEEL_COUNT, isSolved } from '@/lib/secret'
 
 interface GameConfig {
   title: string
   accent: string
-  cell: string
   Component: (props: GameProps) => React.ReactElement
 }
 
 const GAMES: GameConfig[] = [
-  { title: 'Reflexe', accent: '#38bdf8', cell: 'lg:col-start-1 lg:row-start-1', Component: Reflexe },
-  { title: 'Memoire', accent: '#f59e0b', cell: 'lg:col-start-3 lg:row-start-1', Component: Memoire },
-  {
-    title: 'Devinette',
-    accent: '#f43f5e',
-    cell: 'lg:col-start-1 lg:row-start-2',
-    Component: Devinette,
-  },
-  {
-    title: 'Equilibre',
-    accent: '#a855f7',
-    cell: 'lg:col-start-3 lg:row-start-2',
-    Component: Equilibre,
-  },
-  {
-    title: 'Chifoumi',
-    accent: '#84cc16',
-    cell: 'lg:col-start-1 lg:row-start-3',
-    Component: Chifoumi,
-  },
-  { title: 'Cible', accent: '#06b6d4', cell: 'lg:col-start-3 lg:row-start-3', Component: Cible },
+  { title: 'Morse', accent: '#38bdf8', Component: Morse },
+  { title: 'Picross', accent: '#f59e0b', Component: Picross },
+  { title: 'Devinette', accent: '#f43f5e', Component: Devinette },
+  { title: 'Taquin', accent: '#a855f7', Component: Taquin },
+  { title: 'Comptage', accent: '#84cc16', Component: Comptage },
 ]
+
+const LEFT = [3, 2, 0]
+const RIGHT = [1, 4]
 
 const ACCENTS = GAMES.map((g) => g.accent)
 
@@ -69,20 +54,49 @@ export default function App() {
     setRound((r) => r + 1)
   }
 
-  const found = solvedGames.filter(Boolean).length
+  function renderGame(i: number) {
+    const game = GAMES[i]!
+    const Game = game.Component
+    return (
+      <Encart
+        key={i}
+        title={game.title}
+        accent={game.accent}
+        letter={SECRET[i]!}
+        solved={solvedGames[i]!}
+      >
+        <Game key={`${i}-${round}`} solved={solvedGames[i]!} onSolve={() => solveGame(i)} />
+      </Encart>
+    )
+  }
 
   return (
-    <main className="min-h-dvh bg-slate-950 px-4 py-8 text-slate-100">
-      <header className="mx-auto mb-8 max-w-2xl text-center">
-        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">jeu-merci</h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Resous les six mini-jeux pour reveler chaque lettre, puis compose la combinaison du
-          cryptex. Indices trouves: {found}/{WHEEL_COUNT}.
-        </p>
-      </header>
-
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-3 lg:items-center">
-        <div className="lg:col-start-2 lg:row-start-2">
+    <main className="jm-wood flex min-h-dvh flex-col justify-center px-4 py-8 text-amber-50">
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <filter id="jm-rough">
+          <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="3" seed="4" result="n" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="n"
+            scale="8"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+        <filter id="jm-seal">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="n" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="n"
+            scale="3"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </svg>
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-center lg:gap-8">
+        <div className="flex w-full max-w-xs flex-col gap-6">{LEFT.map(renderGame)}</div>
+        <div className="order-first shrink-0 lg:order-0">
           <Cryptex
             combination={combination}
             accents={ACCENTS}
@@ -90,27 +104,7 @@ export default function App() {
             onChangeWheel={changeWheel}
           />
         </div>
-
-        {GAMES.map((game, i) => {
-          const Game = game.Component
-          return (
-            <div key={i} className={`w-full max-w-xs ${game.cell}`}>
-              <Encart
-                index={i}
-                title={game.title}
-                accent={game.accent}
-                letter={SECRET[i]!}
-                solved={solvedGames[i]!}
-              >
-                <Game
-                  key={`${i}-${round}`}
-                  solved={solvedGames[i]!}
-                  onSolve={() => solveGame(i)}
-                />
-              </Encart>
-            </div>
-          )
-        })}
+        <div className="flex w-full max-w-xs flex-col gap-6">{RIGHT.map(renderGame)}</div>
       </div>
 
       {solved && <Ending onReplay={replay} />}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c6a4c" />
+      <stop offset="0.5" stop-color="#63523c" />
+      <stop offset="1" stop-color="#4c3d2d" />
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.055" numOctaves="5" seed="11" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.8 0.8 0.8 0 -0.5" />
+    </filter>
+    <filter id="grain2" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.003 0.028" numOctaves="4" seed="27" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.6 0.6 0.6 0 -0.62" />
+    </filter>
+    <filter id="blotch" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="3" seed="5" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.7 0.7 0.7 0 -0.72" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#base)" />
+  <rect width="1200" height="800" filter="url(#blotch)" fill="#2f2416" opacity="0.5" />
+  <rect width="1200" height="800" filter="url(#grain)" fill="#241a0f" opacity="0.55" />
+  <rect width="1200" height="800" filter="url(#grain2)" fill="#a58c65" opacity="0.22" />
+
+  <g stroke="#1f160c" stroke-width="3" opacity="0.65">
+    <line x1="0" y1="134" x2="1200" y2="132" />
+    <line x1="0" y1="266" x2="1200" y2="269" />
+    <line x1="0" y1="401" x2="1200" y2="399" />
+    <line x1="0" y1="534" x2="1200" y2="536" />
+    <line x1="0" y1="667" x2="1200" y2="665" />
+  </g>
+  <g stroke="#8a7351" stroke-width="1" opacity="0.4">
+    <line x1="0" y1="137" x2="1200" y2="135" />
+    <line x1="0" y1="269" x2="1200" y2="272" />
+    <line x1="0" y1="404" x2="1200" y2="402" />
+    <line x1="0" y1="537" x2="1200" y2="539" />
+    <line x1="0" y1="670" x2="1200" y2="668" />
+  </g>
+
+  <g fill="none" stroke="#20170d" stroke-width="2.5" opacity="0.5">
+    <ellipse cx="240" cy="70" rx="26" ry="12" />
+    <ellipse cx="240" cy="70" rx="14" ry="6" />
+    <ellipse cx="870" cy="205" rx="30" ry="13" />
+    <ellipse cx="870" cy="205" rx="16" ry="7" />
+    <ellipse cx="560" cy="470" rx="24" ry="11" />
+    <ellipse cx="1010" cy="600" rx="28" ry="12" />
+  </g>
+</svg>

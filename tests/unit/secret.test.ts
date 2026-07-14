@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { ALPHABET, SECRET, WHEEL_COUNT, cycleLetter, isSolved } from '@/lib/secret'
 
 describe('secret', () => {
-  it('exposes a six-letter secret drawn from the alphabet', () => {
-    expect(WHEEL_COUNT).toBe(6)
-    expect(SECRET).toHaveLength(6)
+  it('exposes a five-letter secret drawn from the alphabet', () => {
+    expect(WHEEL_COUNT).toBe(5)
+    expect(SECRET).toHaveLength(5)
     for (const letter of SECRET) {
       expect(ALPHABET).toContain(letter)
     }

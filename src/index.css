@@ -1,5 +1,49 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Cloister Black';
+  src: url('/fonts/CloisterBlack.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Learning Curve';
+  src: url('/fonts/LearningCurve.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Deuxieme Rang';
+  src: url('/fonts/Deuxieme_Rang.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Deuxieme Rang';
+  src: url('/fonts/Deuxieme_Rang_Italic.otf') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+.jm-cloister {
+  font-family: 'Cloister Black', serif;
+}
+
+.jm-title {
+  font-family: 'Cloister Black', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
 @layer base {
   button:not(:disabled),
   [role='button']:not(:disabled),
@@ -40,3 +84,403 @@
 .jm-confetti {
   animation: jm-fall linear forwards;
 }
+
+@keyframes jm-roll-next {
+  from {
+    transform: translateX(22px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes jm-roll-prev {
+  from {
+    transform: translateX(-22px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.jm-roll-next {
+  animation: jm-roll-next 0.16s ease-out;
+}
+
+.jm-roll-prev {
+  animation: jm-roll-prev 0.16s ease-out;
+}
+
+.jm-wood {
+  background-color: #4c3d2d;
+  background-image:
+    radial-gradient(150% 120% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 45%),
+    linear-gradient(
+      180deg,
+      rgba(20, 12, 4, 0.4),
+      rgba(20, 12, 4, 0) 28%,
+      rgba(20, 12, 4, 0.12) 68%,
+      rgba(20, 12, 4, 0.55)
+    ),
+    url('/wood.svg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.jm-encart {
+  position: relative;
+  color: #43331c;
+  font-family: 'Deuxieme Rang', 'Learning Curve', cursive;
+}
+
+.jm-check {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.jm-check svg {
+  width: 66%;
+  height: 66%;
+}
+
+.jm-check-path {
+  fill: none;
+  stroke: #2e8b3d;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jm-seal {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.jm-seal::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  border-radius: 47% 53% 48% 52% / 53% 46% 54% 47%;
+  background:
+    radial-gradient(circle at 38% 34%, rgba(255, 255, 255, 0.4), transparent 40%),
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--seal) 62%, #000) 0%,
+      color-mix(in srgb, var(--seal) 68%, #000) 26%,
+      color-mix(in srgb, var(--seal) 74%, #000) 40%,
+      var(--seal) 58%,
+      color-mix(in srgb, var(--seal) 90%, #fff) 70%,
+      var(--seal) 82%,
+      color-mix(in srgb, var(--seal) 50%, #000) 100%
+    );
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.55),
+    inset 0 0 8px 3px rgba(0, 0, 0, 0.35),
+    0 3px 5px rgba(0, 0, 0, 0.6);
+  filter: url(#jm-seal);
+}
+
+.jm-seal-num {
+  position: relative;
+  z-index: 1;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--seal) 78%, #fff);
+  text-shadow:
+    0 1.5px 1px color-mix(in srgb, var(--seal) 35%, #000),
+    0 -1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.jm-seal-letter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem;
+}
+
+.jm-seal-emblem {
+  position: relative;
+  z-index: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: color-mix(in srgb, var(--seal) 80%, #fff);
+  filter: drop-shadow(0 1px 0.5px color-mix(in srgb, var(--seal) 42%, #000));
+}
+
+.jm-stamp {
+  animation: jm-stamp-in 0.55s cubic-bezier(0.2, 0.7, 0.3, 1.35) both;
+}
+
+@keyframes jm-stamp-in {
+  0% {
+    transform: translateY(-42px) scale(1.85) rotate(-14deg);
+    opacity: 0;
+  }
+  45% {
+    transform: translateY(-6px) scale(1.2) rotate(-7deg);
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(0) scaleX(1.14) scaleY(0.84) rotate(-2deg);
+    opacity: 1;
+  }
+  82% {
+    transform: translateY(0) scale(0.98) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+.jm-stamp::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--seal) 45%, #000);
+  opacity: 0;
+  animation: jm-stamp-ring 0.55s ease-out both;
+  pointer-events: none;
+}
+
+@keyframes jm-stamp-ring {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  66% {
+    opacity: 0.55;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+.jm-parchment-bg {
+  position: absolute;
+  inset: 2px;
+  z-index: 0;
+  border-radius: 11px;
+  border: 2px solid rgba(92, 68, 30, 0.55);
+  background-color: #e6d6a8;
+  background-image:
+    url('/parchment.svg'),
+    radial-gradient(120% 120% at 18% 14%, rgba(120, 90, 40, 0.16), transparent 55%),
+    radial-gradient(120% 120% at 86% 88%, rgba(120, 90, 40, 0.18), transparent 55%),
+    linear-gradient(180deg, #efe1b9, #dcc593);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size:
+    300px 300px,
+    cover,
+    cover,
+    cover;
+  box-shadow:
+    inset 0 0 28px rgba(120, 90, 40, 0.42),
+    inset 0 0 4px rgba(80, 55, 20, 0.5),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+  filter: url(#jm-rough);
+}
+
+.jm-cryptex {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  perspective: 800px;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.6));
+  transition: filter 0.4s ease;
+}
+
+.jm-compartment {
+  position: relative;
+  height: 46px;
+  margin-top: -2px;
+}
+
+.jm-compartment-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 4px 12px 12px;
+  background: radial-gradient(circle at 50% 70%, #fff3c4 0%, #f5b942 45%, #a9781f 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease 0.35s;
+}
+
+.jm-compartment-lid {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 4px 12px 12px;
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.5, -0.2, 0.4, 1.4);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0 1px,
+      rgba(0, 0, 0, 0.22) 1px 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(180deg, #f6e6ad 0%, #d4ac5a 42%, #9c7a30 72%, #5f4718 100%);
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jm-lid-emblem {
+  width: 27px;
+  height: 27px;
+  color: rgba(58, 43, 14, 0.75);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.42));
+}
+
+.jm-compartment[data-open='true'] .jm-compartment-lid {
+  transform: translateY(112%) rotateX(115deg);
+}
+
+.jm-compartment[data-open='true'] .jm-compartment-glow {
+  opacity: 1;
+}
+
+.jm-cryptex[data-solved='true'] {
+  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.65));
+}
+
+.jm-cryptex-cap {
+  height: 28px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0 1px,
+      rgba(0, 0, 0, 0.22) 1px 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(180deg, #f6e6ad 0%, #d4ac5a 42%, #9c7a30 72%, #5f4718 100%);
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.jm-cryptex-cap-top {
+  border-radius: 14px 14px 4px 4px;
+}
+
+.jm-cryptex-cap-bottom {
+  border-radius: 4px 4px 14px 14px;
+}
+
+.jm-cryptex-core {
+  display: flex;
+  flex-direction: row;
+}
+
+.jm-cryptex-rail {
+  position: relative;
+  width: 15px;
+  background: linear-gradient(90deg, #f2dea6 0%, #a9852f 55%, #5f4718 100%);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.5),
+    inset -2px 0 3px rgba(0, 0, 0, 0.45);
+}
+
+.jm-cryptex-rail-left {
+  border-radius: 6px 0 0 6px;
+}
+
+.jm-cryptex-rail-right {
+  border-radius: 0 6px 6px 0;
+}
+
+.jm-rail-dot {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.jm-cryptex-rings {
+  display: flex;
+  flex-direction: column;
+}
+
+.jm-ring {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.1) 0 1px,
+      rgba(0, 0, 0, 0.14) 1px 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(
+      90deg,
+      #3a2b0e 0%,
+      #6f5320 12%,
+      #b08f45 30%,
+      #e7cd88 48%,
+      #f6e6ad 50%,
+      #d9bd6e 54%,
+      #a5843c 70%,
+      #6f5320 88%,
+      #3a2b0e 100%
+    );
+  border-top: 1px solid rgba(0, 0, 0, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.jm-ring-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0) 24%,
+    rgba(255, 255, 255, 0.25) 49%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.25) 51%,
+    rgba(0, 0, 0, 0) 76%,
+    rgba(0, 0, 0, 0.28) 100%
+  );
+}
+
+.jm-ring-face {
+  font-family: 'Cloister Black', serif;
+}
+
+.jm-ring-current {
+  color: #2c2109;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4),
+    0 -1px 1px rgba(0, 0, 0, 0.55);
+}
+
+.jm-ring-grip {
+  cursor: grab;
+  background: transparent;
+}
+
+.jm-ring-grip:active {
+  cursor: grabbing;
+}
+
+.jm-ring-grip:focus,
+.jm-ring-grip:focus-visible {
+  outline: none;
+}
+

@@ -1,6 +1,6 @@
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
-export const SECRET = ['C', 'A', 'D', 'E', 'A', 'U'] as const
+export const SECRET = ['M', 'E', 'R', 'C', 'I'] as const
 
 export const WHEEL_COUNT = SECRET.length
 

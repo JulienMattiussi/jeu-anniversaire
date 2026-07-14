@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import Emblem from '@/Emblem'
 
 interface EncartProps {
-  index: number
   title: string
   accent: string
   letter: string
@@ -9,33 +9,42 @@ interface EncartProps {
   children: ReactNode
 }
 
-export default function Encart({ index, title, accent, letter, solved, children }: EncartProps) {
+export default function Encart({ title, accent, letter, solved, children }: EncartProps) {
   return (
-    <section
-      className={`flex w-full flex-col gap-3 rounded-xl border bg-slate-900/70 p-4 transition ${
-        solved ? 'border-emerald-500/70' : 'border-slate-700'
-      }`}
-    >
-      <header className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-          <span
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-slate-950"
-            style={{ backgroundColor: accent }}
-          >
-            {index + 1}
+    <section className="jm-encart w-full p-4">
+      <div className="jm-parchment-bg" aria-hidden="true" />
+      <div className="relative z-10 flex flex-col gap-3">
+        <header className="flex items-center justify-between">
+        <h2 className="jm-title flex items-center gap-2 text-amber-950">
+          <span className="jm-seal" style={{ '--seal': accent } as CSSProperties}>
+            <Emblem className="jm-seal-emblem" />
           </span>
           {title}
         </h2>
-        <span
-          aria-label={solved ? `Lettre revelee ${letter}` : 'Lettre a decouvrir'}
-          className={`flex h-8 w-8 items-center justify-center rounded-md border font-mono text-lg font-bold ${
-            solved ? 'border-emerald-400 text-emerald-300' : 'border-slate-600 text-slate-600'
-          }`}
-        >
-          {solved ? letter : '?'}
-        </span>
-      </header>
-      {children}
+        {solved ? (
+          <span
+            className="jm-seal jm-stamp"
+            style={{ '--seal': accent } as CSSProperties}
+            aria-label={`Lettre revelee ${letter}`}
+          >
+            <span className="jm-seal-num jm-seal-letter">{letter}</span>
+          </span>
+        ) : (
+          <span
+            aria-label="Lettre a decouvrir"
+            className="inline-block h-8 w-8 rounded-full border-2 border-dashed border-amber-900/40"
+          />
+        )}
+        </header>
+        {children}
+      </div>
+      {solved && (
+        <div className="jm-check" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+            <path className="jm-check-path" pathLength={1} d="M9 54 Q20 64 38 84 Q46 68 93 15" />
+          </svg>
+        </div>
+      )}
     </section>
   )
 }
